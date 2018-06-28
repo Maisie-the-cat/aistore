@@ -38,6 +38,7 @@ class Actions(object):
     SETCONFIG = "setconfig"
     SHUTDOWN = "shutdown"
     REBALANCE = "rebalance"
+    LISTOBJECTS = "listobjects"
 
     """
     Attributes:
