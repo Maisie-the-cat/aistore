@@ -5,19 +5,18 @@ metadata:
   labels:
      ais_grafana_datasource: "anyvalue"
 data:
-  datasource.yaml: |-
+  graphite-datasource.yaml: |-
     #
     # Based on https://github.com/helm/charts/tree/master/stable/grafana
     #
     # We deploy Grafana with the sidecar for datasources enabled and monitoring
     # ConfigMap objects labelled with a key 'ais_grafana_datasource'. This ConfigMap
     # serves to connect our new Grafana instance with our new Graphite instance.
-    # Other datasources could be added by the same means.
     #
     # config file version
     apiVersion: 1
     deleteDatasources:
-      - name: Graphite
+      - name: AIS Graphite
         orgId: 1
     datasources:
     - name: AIS Graphite
