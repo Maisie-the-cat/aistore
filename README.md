@@ -5,7 +5,7 @@
 
 AIStore (AIS for short) is a built from scratch, lightweight storage stack tailored for AI apps. AIS consistently shows balanced I/O distribution and linear scalability across arbitrary numbers of clustered servers, producing performance charts that look as follows:
 
-<img src="docs/images/ais-disk-throughput-flat.png" alt="I/O distribution" width="600">
+<img src="/docs/images/ais-disk-throughput-flat.png" alt="I/O distribution" width="600">
 
 > The picture above *comprises* 120 HDDs.
 
@@ -171,7 +171,7 @@ with the corresponding [JSON names](/deploy/dev/local/aisnode_config.sh), respec
   - [User account and access management](/docs/cli/auth.md)
   - [Job (xaction) management](/docs/cli/job.md)
 - [ETL with AIStore](/docs/etl.md)
-- [On-Disk Layout](/docs/on-disk-layout.md)
+- [On-Disk Layout](/docs/on_disk_layout.md)
 - [System Files](/docs/sysfiles.md)
 - [Command line parameters](/docs/command_line.md)
 - [AIS Load Generator: integrated benchmark tool](/docs/aisloader.md)
