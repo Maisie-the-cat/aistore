@@ -1,6 +1,7 @@
-// Package extract provides provides functions for working with compressed files
+// Package extract provides ExtractShard and associated methods for dsort
+// across all suppported archival formats (see cmn/archive/mime.go)
 /*
- * Copyright (c) 2018-2021, NVIDIA CORPORATION. All rights reserved.
+ * Copyright (c) 2018-2023, NVIDIA CORPORATION. All rights reserved.
  */
 package extract
 
@@ -17,11 +18,15 @@ import (
 	"github.com/NVIDIA/aistore/fs"
 )
 
+type targzExtractCreator struct {
+	t cluster.Target
+}
+
 // interface guard
 var _ Creator = (*targzExtractCreator)(nil)
 
-type targzExtractCreator struct {
-	t cluster.Target
+func NewTargzExtractCreator(t cluster.Target) Creator {
+	return &targzExtractCreator{t: t}
 }
 
 // ExtractShard reads the tarball f and extracts its metadata.
@@ -76,7 +81,8 @@ func (t *targzExtractCreator) ExtractShard(lom *cluster.LOM, r cos.ReadReaderAt,
 			// when we create files. And since dirs can appear after all the files
 			// we must have this `MkdirAll` before files.
 			continue
-		} else if header.Format == tar.FormatPAX {
+		}
+		if header.Format == tar.FormatPAX {
 			// When dealing with `tar.FormatPAX` we also need to take into
 			// consideration the `tar.TypeXHeader` that comes before the actual header.
 			// Together it looks like this: [x-header][pax-records][pax-header][pax-file].
@@ -122,10 +128,6 @@ func (t *targzExtractCreator) ExtractShard(lom *cluster.LOM, r cos.ReadReaderAt,
 		// .tar format pads all block to 512 bytes
 		offset += cos.CeilAlignInt64(header.Size, archive.TarBlockSize)
 	}
-}
-
-func NewTargzExtractCreator(t cluster.Target) Creator {
-	return &targzExtractCreator{t: t}
 }
 
 // CreateShard creates a new shard locally based on the Shard.
