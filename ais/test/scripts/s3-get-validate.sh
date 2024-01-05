@@ -101,16 +101,21 @@ ais bucket props set $bucket versioning.validate_warm_get=false
 
 echo "11. warm GET must be fine"
 ais get "$bucket/lorem-duis" /dev/null --silent 1>/dev/null 2>&1
-[[ $? == 0 ]] || { echo "FAIL: expecting GET to succeed, got $?"; exit 1; }
+[[ $? == 0 ]] || { echo "FAIL: expecting warm GET to succeed, got $?"; exit 1; }
 
-echo "12. update bucket props: set sync-warm-get = true"
+echo "12. remember 'remote-deleted' counter and update bucket props: set sync-warm-get = true"
 ais bucket props set $bucket versioning.sync_warm_get=true
 
-echo "13. this time, warm GET must trigger deletion and return 'not found'"
+cnt4=$(ais show performance counters --regex DELETED -H | awk '{sum+=$2;}END{print sum;}')
+
+echo "13. this time, warm GET must trigger deletion and return 'not found', 'remote-deleted' must increment"
 ais get "$bucket/lorem-duis" /dev/null --silent 1>/dev/null 2>&1
 [[ $? != 0 ]] || { echo "FAIL: expecting GET error, got $?"; exit 1; }
 ais ls "$bucket/lorem-duis" --cached --silent -H 2>/dev/null
 [[ $? != 0 ]] || { echo "FAIL: expecting 'show object' error, got $?"; exit 1; }
+
+cnt5=$(ais show performance counters --regex DELETED -H | awk '{sum+=$2;}END{print sum;}')
+[[ $cnt5 == $(($cnt4+1)) ]] || { echo "FAIL: $cnt5 != $(($cnt4+1))"; exit 1; }
 
 echo -e
 ais show performance counters --regex "(GET-COLD$|VERSION-CHANGE$|DELETE)"
