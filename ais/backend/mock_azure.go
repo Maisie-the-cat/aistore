@@ -8,10 +8,11 @@ package backend
 
 import (
 	"github.com/NVIDIA/aistore/api/apc"
+	"github.com/NVIDIA/aistore/cmn"
 	"github.com/NVIDIA/aistore/core"
 	"github.com/NVIDIA/aistore/stats"
 )
 
 func NewAzure(_ core.TargetPut, _ stats.Tracker) (core.Backend, error) {
-	return nil, newErrInitBackend(apc.Azure)
+	return nil, &cmn.ErrInitBackend{Provider: apc.Azure}
 }
