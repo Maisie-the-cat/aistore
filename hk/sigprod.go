@@ -1,3 +1,5 @@
+//go:build !debug
+
 // Package hk provides mechanism for registering cleanup
 // functions which are invoked at specified intervals.
 /*
@@ -18,7 +20,7 @@ import (
 
 func (hk *hk) setSignal() {
 	signal.Notify(hk.sigCh,
-		// ignore
+		// ignore, log
 		syscall.SIGHUP, // kill -SIGHUP
 		// terminate
 		syscall.SIGINT,  // kill -SIGINT (Ctrl-C)
