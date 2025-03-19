@@ -6,7 +6,7 @@ This text explains how it all fits together.
 
 ## 1. Background
 
-The original motivation was to **gracefully handle rate-limited cloud storage** such as Amazon S3, Google Cloud Storage (GCS), and other remote [backends](https://github.com/NVIDIA/aistore/blob/main/docs/overview.md#at-a-glance).
+The original motivation was to **gracefully handle** rate-limited cloud storage such as Amazon S3, Google Cloud Storage (GCS), and other remote [backends](https://github.com/NVIDIA/aistore/blob/main/docs/overview.md#at-a-glance).
 
 One common misconception is that integrating with systems that impose their own rate constraints boils down to simply retrying failed requests with exponential backoff.
 
@@ -193,7 +193,7 @@ This configures a given bucket to:
 
 ### 6.3 Combined Frontend/Backend Limiting for Cross-Cloud Transfer
 
-**Scenario**: You're migrating or copying data from GCS to S3 and need to respect both providers' limits.
+**Scenario**: You are migrating or copying data from GCS to S3 and need to respect both providers' limits.
 
 **Configuration**:
 ```console
