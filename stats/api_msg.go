@@ -7,9 +7,9 @@ package stats
 
 import "github.com/tinylib/msgp/msgp"
 
-// NOTE:
-// - this is hand-written `*_msg.go` for types that `msgp` cannot follow across sources
-// - copyValue encodes as a bare int64 (not a 1-element map).
+// This is hand-written `*_msg.go` for types that `msgp` cannot follow across sources
+// (copyValue encodes as a bare int64, not a 1-element map).
+// See scripts/msgp/README.md for the existing msgpack coverage and notes.
 
 func (z *copyValue) DecodeMsg(dc *msgp.Reader) (err error) {
 	z.Value, err = dc.ReadInt64()
